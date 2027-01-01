@@ -1,0 +1,21 @@
+month,industry_name,bankruptcies_avg_3,bankruptcies_avg_12,prediction
+2026-12-01,"A Agriculture, forestry and fishing",3.33,2.33,3.1561146
+2026-12-01,B Mining and quarrying,0.0,0.0,0.105882786
+2026-12-01,C Manufacturing,28.67,25.42,28.912706
+2026-12-01,D Electricity and gas supply,0.67,0.58,0.8752091
+2026-12-01,E Water supply and waste management,0.33,0.92,1.0076791
+2026-12-01,F Construction,46.0,44.17,46.27735
+2026-12-01,G Wholesale and retail trade,52.67,50.0,59.670578
+2026-12-01,H Transportation and storage,21.67,20.75,24.2829
+2026-12-01,I Accommodation and food serving,25.0,22.33,26.12708
+2026-12-01,J Information and communication,13.67,13.17,14.243607
+2026-12-01,K Financial institutions,27.67,24.17,28.650305
+2026-12-01,"L Renting, buying, selling real estate",4.33,3.67,4.3057632
+2026-12-01,M Other specialised business services,36.0,35.92,38.39071
+2026-12-01,N Renting and other business support,23.67,24.33,26.529514
+2026-12-01,O Public administration and services,0.0,0.0,0.06622004
+2026-12-01,P Education,5.33,4.08,4.385013
+2026-12-01,Q Health and social work activities,14.33,12.33,14.509267
+2026-12-01,"R Culture, sports and recreation",4.33,4.0,4.433392
+2026-12-01,S Other service activities,5.67,7.0,6.9359813
+2026-12-01,T Activities of households,0.0,0.0,0.05091738

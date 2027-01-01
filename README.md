@@ -26,7 +26,7 @@ Made on 1 January 2027 with data up to November 2026. Statistics Netherlands (CB
 |---|--:|:-:|--:|:-:|
 | G Wholesale and retail trade | **59.7** | 46–73 | 52.7 | |
 | F Construction | **46.3** | 34–58 | 46.0 | |
-| M Other specialised business services | **38.4** | 27–49 | 36.0 | |
+| M Specialised business services | **38.4** | 27–49 | 36.0 | |
 | C Manufacturing | **28.9** | 19–38 | 28.7 | |
 | K Financial institutions | **28.7** | 19–38 | 27.7 | |
 | N Renting and other business support | **26.5** | 17–35 | 23.7 | |
@@ -54,8 +54,8 @@ The same numbers are in [`prediction_2026_12.csv`](modelling/prediction_2026_12.
 
 - **Peak and low:** bankruptcies peaked at 9,431 in 2013 and fell to 1,818 in 2021, when COVID support was open. They rose again to 4,270 in 2024.
 - **Now:** the 12 months to November 2026 had 3,560 bankruptcies, 3.5% fewer than the 12 months before.
-- **Largest industries:** in those 12 months, trade (600), construction (530) and other specialised business services (431) had the most bankruptcies. Together that is 44% of the total.
-- **Size is not risk:** other specialised business services had 8 bankruptcies per 10,000 businesses, and manufacturing had 35.
+- **Largest industries:** in those 12 months, trade (600), construction (530) and specialised business services (431) had the most bankruptcies. Together that is 44% of the total.
+- **Size is not risk:** specialised business services had 8 bankruptcies per 10,000 businesses, and manufacturing had 35.
 - **The calendar matters:** August is on average 10% below the monthly average of its year. Months with five Tuesdays are 11% above it, and months with four are 6% below.
 - **Entity type:** 88% of recent bankruptcies were companies and institutions, and 12% were sole proprietors.
 
@@ -146,7 +146,7 @@ The removals were then tested in combination, which left 12 inputs.
 
 ### Comparing models
 
-Every model was trained only on earlier years and checked on the next one, for each year from 2017 to 2024. The error is the mean absolute error: how many bankruptcies a prediction is off, per industry per month. **Lower is better.**
+Models were compared with an expanding window: each was trained on all earlier years and checked on the next one, for every year from 2017 to 2024. The training data grows each time and never includes the future. The error is the mean absolute error: how many bankruptcies a prediction is off, per industry per month. **Lower is better.**
 
 | Model | Error |
 |---|--:|
@@ -225,6 +225,8 @@ docs/         images for this page
 - Explain individual predictions with SHAP
 - Run the monthly update automatically
 
-## Data licence
+## Licence
+
+The code is available under the [MIT licence](LICENSE).
 
 CBS data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Interest rates come from the European Central Bank. This is an independent project, not affiliated with either.

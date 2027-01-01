@@ -1,6 +1,6 @@
 seeds:
   - name: industry_names_en
-    description: English industry names from CBS table 82244ENG
+    description: English industry names from CBS table 82244ENG, with M renamed to Specialised business services
     config:
       column_types:
         industry_code: varchar

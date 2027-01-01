@@ -10,3 +10,10 @@ seeds:
         data_tests:
           - unique
           - not_null
+  - name: covid_phases
+    description: Full months in which COVID support was open, and months in which companies repay deferred taxes
+    config:
+      column_types:
+        phase: varchar
+        start_month: date
+        end_month: date

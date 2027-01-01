@@ -48,3 +48,75 @@ models:
               arguments:
                 values: [4, 5]
                 quote: false
+
+  - name: monthly_model_dataset
+    description: One row per month and main industry for modelling. Every input was published before the forecast is made, around the 11th of the month. The last month has no bankruptcies yet and is the one to predict
+    columns:
+      - name: month
+        description: Month to predict
+        data_tests:
+          - not_null
+      - name: industry_code
+        description: Main industry, A to T
+        data_tests:
+          - not_null
+      - name: bankruptcies
+        description: Target, companies and sole proprietors together. Empty for the month to predict
+      - name: bankruptcies_lag_1
+        description: Bankruptcies one month earlier
+        data_tests:
+          - not_null
+      - name: bankruptcies_lag_12
+        description: Bankruptcies in the same month last year
+        data_tests:
+          - not_null
+      - name: bankruptcies_avg_3
+        description: Average of the 3 months before
+        data_tests:
+          - not_null
+      - name: bankruptcies_avg_12
+        description: Average of the 12 months before
+        data_tests:
+          - not_null
+      - name: all_industries_avg_12
+        description: Average of the 12 months before, all main industries together
+        data_tests:
+          - not_null
+      - name: businesses
+        description: Businesses at the start of the quarter that contains the month before
+        data_tests:
+          - not_null
+      - name: tuesdays
+        description: Number of Tuesdays in the month
+        data_tests:
+          - not_null
+      - name: covid_support
+        description: 1 while COVID support was open, April 2020 to March 2022
+        data_tests:
+          - not_null
+      - name: covid_tax_repayment
+        description: 1 while companies repay deferred taxes, from October 2022
+        data_tests:
+          - not_null
+      - name: turnover_yearly_change
+        description: Turnover change from a year earlier in percent, from the latest month or quarter published. Empty where CBS has no turnover. Trade is the average of 45, 46 and 47, weighted by number of businesses
+      - name: unemployment_rate
+        description: Percent, two months earlier
+        data_tests:
+          - not_null
+      - name: consumer_confidence
+        description: Balance, one month earlier
+        data_tests:
+          - not_null
+      - name: inflation
+        description: Percent, one month earlier
+        data_tests:
+          - not_null
+      - name: euribor_3_months
+        description: Percent, one month earlier
+        data_tests:
+          - not_null
+      - name: business_loan_rate
+        description: Percent, two months earlier
+        data_tests:
+          - not_null

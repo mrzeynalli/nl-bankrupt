@@ -19,3 +19,12 @@ sources:
         description: What is counted, such as the total, a size group or a legal form
       - name: business_periods
         description: Quarter codes and status
+      - name: economic_indicators
+        description: Unemployment, consumer confidence, inflation and turnover from CBS, per indicator, industry and period
+
+  - name: ecb
+    description: Interest rates from the European Central Bank
+    schema: main
+    tables:
+      - name: interest_rates
+        description: Monthly 3-month Euribor and the rate on new loans to Dutch companies

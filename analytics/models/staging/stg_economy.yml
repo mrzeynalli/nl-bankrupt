@@ -1,0 +1,27 @@
+models:
+  - name: stg_economic_indicators
+    description: One row per source table, indicator, industry and period
+    columns:
+      - name: period_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['MM', 'KW', 'JJ']
+      - name: period_start
+        data_tests:
+          - not_null
+      - name: value
+        data_tests:
+          - not_null
+
+  - name: stg_interest_rates
+    description: One row per interest rate and month
+    columns:
+      - name: rate_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['euribor_3_months', 'business_loan_rate']
+      - name: rate
+        data_tests:
+          - not_null

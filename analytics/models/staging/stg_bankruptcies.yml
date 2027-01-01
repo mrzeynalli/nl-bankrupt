@@ -1,0 +1,22 @@
+models:
+  - name: stg_bankruptcies
+    description: One row per industry, entity type and period
+    columns:
+      - name: period_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['MM', 'KW', 'JJ']
+      - name: industry_name
+        data_tests:
+          - not_null
+      - name: entity_type_name
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - not_null
+      - name: bankruptcies
+        data_tests:
+          - not_null

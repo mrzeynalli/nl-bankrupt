@@ -20,7 +20,7 @@ This project answers that question with public data. It collects official Dutch 
 
 ## Predictions for December 2026
 
-Made on 1 January 2027 with data up to November 2026. Statistics Netherlands (CBS) is expected to publish the real figures around 11 January 2027. The [commit history](https://github.com/mrzeynalli/nl-bankrupt/commits/main/modelling/prediction_2026_12.csv) shows when the predictions were saved.
+Made on 1 January 2027 with data up to November 2026. Statistics Netherlands (CBS) is expected to publish the real figures around 11 January 2027. The [commit history](https://github.com/mrzeynalli/dutch-bankruptcy-forecast/commits/main/modelling/prediction_2026_12.csv) shows when the predictions were saved.
 
 | Industry | Prediction | Likely range | 3-month average | Actual |
 |---|--:|:-:|--:|:-:|
@@ -91,7 +91,7 @@ flowchart LR
 
 1. **Collect.** Four Python scripts download the data and save the raw files before loading them. A release that is already saved is not downloaded again.
 2. **Transform.** dbt cleans the data in staging models and builds the final tables. The dashboard and the model each read one table made for them.
-3. **Test.** 47 data tests check, for example, that companies and sole proprietors add up to the total, and that the model never sees information from the future.
+3. **Test.** 48 data tests check, for example, that companies and sole proprietors add up to the total, and that the model never sees information from the future.
 4. **Use.** The dashboard and the notebook read those tested tables.
 
 ### Tech stack
@@ -188,8 +188,8 @@ January 2025 to November 2026 was set aside and not used for any choice above.
 You need [uv](https://docs.astral.sh/uv/) and Git.
 
 ```bash
-git clone https://github.com/mrzeynalli/nl-bankrupt.git
-cd nl-bankrupt
+git clone https://github.com/mrzeynalli/dutch-bankruptcy-forecast.git
+cd dutch-bankruptcy-forecast
 uv sync
 
 uv run python scripts/ingest_bankruptcies.py

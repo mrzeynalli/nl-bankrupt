@@ -56,7 +56,7 @@ def run_query(path):
 
 def read_rows():
     if not DB_PATH.exists():
-        raise FileNotFoundError(f"{DB_PATH} does not exist. Run scripts/ingest.py first.")
+        raise FileNotFoundError(f"{DB_PATH} does not exist. Run scripts/ingest_bankruptcies.py first.")
     try:
         return run_query(DB_PATH)
     except duckdb.IOException:

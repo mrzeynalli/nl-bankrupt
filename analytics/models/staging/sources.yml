@@ -1,0 +1,13 @@
+sources:
+  - name: cbs
+    description:  Bankruptcy data from Statistics Netherlands, table 82244NED
+    schema: main
+    tables:
+      - name: observations
+        description: Bankruptcy counts per industry, entity type and period
+      - name: industries
+        description: industry code and type
+      - name: entity_types
+        description: entity code and types
+      - name: periods
+        description: period code and description

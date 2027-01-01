@@ -1,0 +1,8 @@
+nl_bankrupt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/bankruptcies.duckdb
+      schema: analytics
+      threads: 4

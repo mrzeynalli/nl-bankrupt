@@ -20,3 +20,19 @@ models:
       - name: bankruptcies
         data_tests:
           - not_null
+  
+  - name: stg_business_counts
+    description: One row per industry, measure and quarter
+    columns:
+      - name: industry_name
+        data_tests:
+          - not_null
+      - name: measure_name
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - not_null
+      - name: businesses
+        data_tests:
+          - not_null

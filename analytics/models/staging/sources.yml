@@ -11,3 +11,11 @@ sources:
         description: entity code and types
       - name: periods
         description: period code and description
+      - name: business_counts
+        description: Number of businesses per industry, measure and quarter
+      - name: business_industries
+        description: Industry codes and names for the business counts
+      - name: business_measures
+        description: What is counted, such as the total, a size group or a legal form
+      - name: business_periods
+        description: Quarter codes and status

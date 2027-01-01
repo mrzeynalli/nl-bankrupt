@@ -8,7 +8,7 @@
 <style>
 :root {
   color-scheme: light dark;
-  --page: #f5f5f7;
+  --page: #ffffff;
   --surface: #ffffff;
   --ink: #191919;
   --ink-2: #5f5f64;
@@ -17,16 +17,16 @@
   --ring: rgba(11, 11, 11, .08);
   --control: #e9e9ec;
   --control-on: #ffffff;
-  --bar-bg: rgba(245, 245, 247, .82);
   --focus: #1b64be;
   --companies: #257de0;
   --sole: #00b894;
   --average: #f47230;
+  --rate: #6a4ce2;
   --h0: #eef5fd; --h1: #cce3fd; --h2: #9dc8f7; --h3: #6aabf1; --h4: #338ced; --h5: #2370cd; --h6: #0f4a96;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #0b0b0b;
+    --page: #191919;
     --surface: #191919;
     --ink: #efefef;
     --ink-2: #a3a3a8;
@@ -35,38 +35,42 @@
     --ring: rgba(255, 255, 255, .1);
     --control: #2a2a2c;
     --control-on: #57575b;
-    --bar-bg: rgba(11, 11, 11, .8);
     --focus: #6aabf1;
     --companies: #338ced;
     --sole: #00a888;
     --average: #e76624;
+    --rate: #9887ef;
     --h0: #1f242b; --h1: #0e3d7e; --h2: #1757ac; --h3: #2370cd; --h4: #338ced; --h5: #6aabf1; --h6: #b6d5f8;
   }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-header.wrap { padding-top: 36px; padding-bottom: 12px; }
+header.wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 32px; padding-top: 40px; padding-bottom: 20px; }
+#measure button { font-size: 16px; height: 38px; min-width: 96px; }
 h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 4px; }
 h2 { font-size: 18px; letter-spacing: -.01em; margin: 0; }
 p { margin: 0; }
 .muted { color: var(--ink-2); font-size: 13px; }
-.filters { position: sticky; top: 0; z-index: 5; background: var(--bar-bg); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); }
-.filters .wrap { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; padding-top: 12px; padding-bottom: 12px; }
+.filters { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--grid); }
+.filters .wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding-top: 12px; padding-bottom: 12px; }
 .field { display: flex; flex-direction: column; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .field > span, .field > legend { font-size: 12px; color: var(--ink-2); padding: 0; }
 .field > legend { margin-bottom: 4px; }
 .segments { display: flex; background: var(--control); border-radius: 9px; padding: 2px; }
-.segments button { border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; padding: 0 11px; height: 28px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.segments button { border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; padding: 0 9px; height: 28px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.plain { white-space: nowrap; flex: none; }
+.segments button:disabled { color: var(--ink-2); cursor: not-allowed; opacity: .6; }
 .segments button[aria-pressed="true"] { background: var(--control-on); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .16); }
-select, .plain { font: inherit; font-size: 13px; color: var(--ink); background: var(--control); border: 0; border-radius: 9px; height: 32px; padding: 0 10px; cursor: pointer; max-width: 190px; }
+select, .plain { font: inherit; font-size: 13px; color: var(--ink); background: var(--control); border: 0; border-radius: 9px; height: 32px; padding: 0 10px; cursor: pointer; max-width: 160px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-main.wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-top: 14px; padding-bottom: 56px; transition: opacity .15s; }
+main.wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 56px; padding-top: 4px; padding-bottom: 72px; transition: opacity .15s; }
 .wide { grid-column: 1 / -1; }
-.card { background: var(--surface); border-radius: 18px; box-shadow: 0 0 0 1px var(--ring); padding: 20px 22px; min-width: 0; }
+.card { border-top: 1px solid var(--grid); padding: 28px 0 0; min-width: 0; }
+.summary.card, .notice.card { border-top: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
 .summary { display: grid; grid-template-columns: minmax(260px, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 24px; align-items: end; }
-.hero { font-size: 60px; line-height: 1; letter-spacing: -.035em; font-weight: 650; margin: 8px 0; }
+.hero { font-size: 56px; line-height: 1; letter-spacing: -.03em; font-weight: 600; margin: 8px 0; }
 .stat strong { display: block; font-size: 26px; letter-spacing: -.02em; font-weight: 600; margin: 2px 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -77,6 +81,7 @@ svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nu
 .plot { touch-action: pan-y; border-radius: 6px; }
 #trend { cursor: crosshair; user-select: none; -webkit-user-select: none; }
 .rank { display: grid; gap: 2px; }
+.rank { margin: 0 -8px; }
 .rank button { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 28px; border: 0; border-radius: 7px; background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: left; padding: 3px 8px; cursor: pointer; }
 .rank button:hover, .rank button[aria-pressed="true"] { background: var(--control); }
 .rank button[aria-pressed="true"] { font-weight: 600; }
@@ -85,16 +90,20 @@ svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nu
 .rank .seg { height: 14px; flex: none; }
 .rank .seg.end { border-radius: 0 4px 4px 0; }
 .rank .value { margin-left: 6px; margin-right: -52px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.stack { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.stack { display: grid; gap: 44px; align-content: start; min-width: 0; }
 .split { display: flex; gap: 2px; height: 28px; margin-bottom: 12px; }
 .split button { border: 0; border-radius: 4px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 600; color: #fff; text-align: left; cursor: pointer; min-width: 3px; overflow: visible; }
 .split button.tight { padding: 0; }
 .split button:hover { filter: brightness(1.08); }
 .tuesday { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--grid); }
 .tuesday strong { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+#from, #to { width: 98px; padding: 0 6px; }
 .scale { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .scale i { width: 16px; height: 10px; border-radius: 2px; }
-details summary { cursor: pointer; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.notice.card { padding-top: 0; }
+.notice h2 { font-size: 15px; letter-spacing: 0; margin-bottom: 2px; }
+.notice p { max-width: 95ch; color: var(--ink-2); font-size: 14px; }
+.rank .faded { opacity: .4; }
 .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
 .scroll { max-height: 420px; overflow: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -118,18 +127,16 @@ thead th { position: sticky; top: 0; background: var(--surface); color: var(--in
 @media (max-width: 760px) { .filters { position: static; } }
 @media (max-width: 520px) {
   .wrap { padding-left: 14px; padding-right: 14px; }
-  .card { padding: 16px; }
   .rank button { grid-template-columns: 120px minmax(0, 1fr); }
   .segments button { padding: 0 9px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media (prefers-reduced-transparency: reduce) { .filters { background: var(--page); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 </style>
 </head>
 <body>
 <header class="wrap">
-  <h1>Bankruptcies in the Netherlands</h1>
-  <p class="muted" id="source">Loading CBS data…</p>
+  <div><h1>Bankruptcies in the Netherlands</h1><p class="muted" id="source">Loading CBS data…</p></div>
+  <div class="segments" id="measure" role="group" aria-label="Show count or rate" hidden></div>
 </header>
 <div class="filters" id="filters" hidden>
   <div class="wrap">
@@ -148,12 +155,14 @@ thead th { position: sticky; top: 0; background: var(--surface); color: var(--in
     <div>
       <p id="scope"></p>
       <p class="hero" id="total"></p>
+      <p class="muted" id="unit"></p>
       <p class="muted" id="change"></p>
     </div>
-    <div class="stat"><span class="muted">Average per month</span><strong id="average"></strong><span class="muted" id="averageNote"></span></div>
-    <div class="stat"><span class="muted">Highest month</span><strong id="high"></strong><span class="muted" id="highNote"></span></div>
-    <div class="stat"><span class="muted">Lowest month</span><strong id="low"></strong><span class="muted" id="lowNote"></span></div>
+    <div class="stat"><span class="muted" id="averageLabel"></span><strong id="average"></strong><span class="muted" id="averageNote"></span></div>
+    <div class="stat"><span class="muted" id="highLabel"></span><strong id="high"></strong><span class="muted" id="highNote"></span></div>
+    <div class="stat"><span class="muted" id="lowLabel"></span><strong id="low"></strong><span class="muted" id="lowNote"></span></div>
   </section>
+  <section class="card wide notice" id="notice" hidden><h2 id="noticeTitle"></h2><p id="noticeText"></p></section>
   <section class="card wide">
     <div class="head"><div><h2 id="trendTitle"></h2><p class="muted" id="trendNote"></p></div><div class="legend" id="trendLegend"></div></div>
     <div id="trend" class="plot" tabindex="0" role="group"></div>
@@ -179,13 +188,13 @@ thead th { position: sticky; top: 0; background: var(--surface); color: var(--in
     </section>
   </div>
   <section class="card wide">
-    <div class="head"><div><h2>Month by month</h2><p class="muted">Each row is a year and each square is a month</p></div><div class="scale" id="scale"></div></div>
+    <div class="head"><div><h2>Month by month</h2><p class="muted" id="heatNote"></p></div><div class="scale" id="scale"></div></div>
     <div id="heat" class="plot" tabindex="0" role="group" aria-label="Bankruptcies per month and year. Use the arrow keys to read values."></div>
   </section>
-  <details class="card wide">
-    <summary>Show the numbers</summary>
+  <section class="card wide">
+    <h2>The numbers</h2>
     <div class="tables"><div class="scroll"><table id="trendTable"></table></div><div class="scroll"><table id="rankTable"></table></div></div>
-  </details>
+  </section>
 </main>
 <div id="tip" hidden></div>
 <script>
@@ -194,11 +203,17 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const PRESETS = [["12", "1Y"], ["36", "3Y"], ["60", "5Y"], ["120", "10Y"], ["all", "All"]];
 const ENTITIES = [["all", "All"], ["companies", "Companies"], ["sole", "Sole proprietors"]];
 const GRAINS = [["month", "Month"], ["quarter", "Quarter"], ["year", "Year"]];
-const ENTITY_NAMES = { companies: "Companies", sole: "Sole proprietors" };
+const MEASURES = [["count", "Count"], ["rate", "Rate"]];
+const ENTITY_NAMES = { companies: "Companies", sole: "Sole proprietors", rate: "Rate" };
+const BREAKS = [
+  { month: "2023-07", codes: ["396300", "396400", "400200", "403300", "404900", "402000", "402100"], label: "Holdings reclassified, Jul 2023" },
+  { month: "2025-07", codes: ["346600", "346700"], label: "Solar panel owners removed, Jul 2025" }
+];
+const FINANCE = "396300";
 const SVG = "http://www.w3.org/2000/svg";
 const TOTAL = "T001081";
 const number = value => Math.round(value).toLocaleString("en-US");
-const decimal = value => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
+const decimal = value => value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const signed = value => (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(0) + "%";
 const sum = values => values.reduce((a, b) => a + b, 0);
 const mean = values => values.length ? sum(values) / values.length : 0;
@@ -225,6 +240,9 @@ const yearOf = index => +data.months[index].slice(0, 4);
 const monthOf = index => +data.months[index].slice(5) - 1;
 const monthLabel = index => `${MONTHS[monthOf(index)]} ${yearOf(index)}`;
 const activeParts = () => state.entity === "all" ? ["companies", "sole"] : [state.entity];
+const isRate = () => state.measure === "rate";
+const seriesParts = () => isRate() ? ["rate"] : activeParts();
+const display = value => value === null ? "n/a" : isRate() ? decimal(value) : number(value);
 const shortName = item => item.level === "total" ? item.name : item.name.replace(/^\S+ /, "");
 
 function valueAt(item, index, parts = activeParts()) {
@@ -235,6 +253,29 @@ function rangeTotal(item, start, end, parts) {
   let total = 0;
   for (let i = start; i <= end; i++) total += valueAt(item, i, parts);
   return total;
+}
+
+function averageBusinesses(item, start, end) {
+  const known = item.businesses.slice(start, end + 1).filter(value => value !== null);
+  return known.length ? mean(known) : null;
+}
+
+function rate(item, start, end) {
+  const businesses = averageBusinesses(item, start, end);
+  return businesses ? 10000 * 12 / (end - start + 1) * rangeTotal(item, start, end) / businesses : null;
+}
+
+const measured = (item, start, end) => isRate() ? rate(item, start, end) : rangeTotal(item, start, end);
+
+function breakFor(item) {
+  const found = BREAKS.find(entry => entry.codes.includes(item.code));
+  const index = found ? data.months.indexOf(found.month) : -1;
+  return index < 0 ? null : { ...found, index };
+}
+
+function crossesBreak(item, start, end) {
+  const found = isRate() && breakFor(item);
+  return Boolean(found) && start < found.index && end >= found.index;
 }
 
 function indices() {
@@ -260,11 +301,12 @@ function buckets() {
     return {
       ...group,
       size,
-      value: sum(activeParts().map(part => group[part])),
+      rate: isRate() ? rate(item, group.members[0], last) || 0 : 0,
+      value: isRate() ? rate(item, group.members[0], last) || 0 : sum(activeParts().map(part => group[part])),
       partial: group.members.length < size,
       provisional: group.members.some(i => provisional.has(data.months[i])),
       average: state.grain === "month" && last >= 11
-        ? rangeTotal(item, last - 11, last) / 12 : null
+        ? (isRate() ? rate(item, last - 11, last) : rangeTotal(item, last - 11, last) / 12) : null
     };
   });
 }
@@ -332,7 +374,7 @@ function drawTrend(groups) {
   svg.append(highlight);
   groups.forEach((group, i) => {
     let base = y(0);
-    const parts = activeParts().filter(part => group[part] > 0);
+    const parts = seriesParts().filter(part => group[part] > 0);
     parts.forEach((part, index) => {
       const size = plotHeight * group[part] / scale.top;
       const gap = index && size > 3 ? 2 : 0;
@@ -346,6 +388,14 @@ function drawTrend(groups) {
   });
   const line = groups.map((g, i) => g.average === null ? null : [center(i), y(g.average)]).filter(Boolean);
   if (line.length > 1) svg.append(shape("path", { d: "M" + line.map(p => p.join(",")).join("L"), fill: "none", stroke: "var(--average)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  const found = isRate() && breakFor(byCode.get(state.industry));
+  const breakAt = found ? groups.findIndex(group => group.members.includes(found.index)) : -1;
+  if (breakAt > 0) {
+    const x = left + slot * breakAt;
+    const before = x > width / 2;
+    svg.append(shape("line", { x1: x, x2: x, y1: top, y2: y(0), stroke: "var(--ink-2)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+    svg.append(shape("text", { x: x + (before ? -8 : 8), y: top + 10, "text-anchor": before ? "end" : "start", style: "paint-order:stroke;stroke:var(--surface);stroke-width:4px" }, found.label));
+  }
   const spacing = 64;
   let lastLabel = -Infinity;
   groups.forEach((group, i) => {
@@ -368,8 +418,10 @@ function drawTrend(groups) {
     const box = host.getBoundingClientRect();
     highlight.setAttribute("x", left + slot * i);
     highlight.setAttribute("opacity", .07);
-    const rows = state.entity === "all" ? [[number(group.value), "Total"]] : [];
-    for (const part of activeParts()) rows.push([number(group[part]), ENTITY_NAMES[part], `var(--${part})`]);
+    const rows = isRate() ? [[decimal(group.rate), "per 10,000 businesses a year", "var(--rate)"], [number(group.companies + group.sole), "bankruptcies"],
+      [number(averageBusinesses(byCode.get(state.industry), group.members[0], group.members.at(-1)) || 0), "businesses"]]
+      : state.entity === "all" ? [[number(group.value), "Total"]] : [];
+    if (!isRate()) for (const part of activeParts()) rows.push([number(group[part]), ENTITY_NAMES[part], `var(--${part})`]);
     if (group.average !== null) rows.push([decimal(group.average), "12-month average", "var(--average)"]);
     const notes = [];
     if (group.partial) notes.push(`Only ${group.members.length} of ${group.size} months`);
@@ -410,40 +462,46 @@ function rankItems() {
   const length = state.to - state.from + 1;
   const items = pool.map(item => {
     const total = rangeTotal(item, state.from, state.to);
-    const before = state.from >= length ? rangeTotal(item, state.from - length, state.from - 1) : null;
+    const before = state.from >= length && !crossesBreak(item, state.from - length, state.to)
+      ? measured(item, state.from - length, state.from - 1) : null;
     return {
-      item, total, before,
+      item, total, before, value: measured(item, state.from, state.to) || 0, rate: isRate() ? rate(item, state.from, state.to) || 0 : 0,
       companies: rangeTotal(item, state.from, state.to, ["companies"]),
       sole: rangeTotal(item, state.from, state.to, ["sole"])
     };
-  }).sort((a, b) => b.total - a.total);
+  }).sort((a, b) => b.value - a.value);
   return { sector, items, whole: rangeTotal(byCode.get(sector || TOTAL), state.from, state.to) };
 }
 
-const changeText = entry => entry.before ? signed(100 * (entry.total / entry.before - 1)) : "n/a";
+const changeText = entry => entry.before ? signed(100 * (entry.value / entry.before - 1)) : "n/a";
+
+const flagged = item => isRate() && ["396300", "396400"].includes(item.code) && data.months[state.to] >= "2023-07";
 
 function drawRank({ sector, items, whole }) {
   $("rankTitle").textContent = sector ? `Within ${shortName(byCode.get(sector))}` : "By industry";
   $("rankNote").textContent = sector ? "Select a branch to see its trend" : "Select an industry to see its trend and branches";
+  const thin = entry => isRate() && entry.total < 10;
+  if (isRate()) $("rankNote").textContent = "Bankruptcies per 10,000 businesses a year" + (items.some(thin) ? ". Faded bars rest on fewer than 10 bankruptcies." : "");
   $("back").hidden = !sector;
-  const max = Math.max(1, ...items.map(entry => entry.total));
+  const max = Math.max(isRate() ? .1 : 1, ...items.map(entry => entry.value));
   $("rank").replaceChildren(...items.map(entry => {
     const { item, total } = entry;
     const track = node("span", { className: "track" });
-    const parts = activeParts().filter(part => entry[part] > 0);
+    const parts = seriesParts().filter(part => entry[part] > 0);
     parts.forEach((part, i) => track.append(node("span", {
-      className: "seg" + (i === parts.length - 1 ? " end" : ""),
+      className: "seg" + (i === parts.length - 1 ? " end" : "") + (thin(entry) ? " faded" : ""),
       style: `width:max(1px, calc(${100 * entry[part] / max}% - ${i ? 2 : 0}px));background:var(--${part})`
     })));
-    track.append(node("span", { className: "value", textContent: number(total) }));
+    track.append(node("span", { className: "value", textContent: display(entry.value) + (flagged(item) ? " *" : "") }));
     const button = node("button", { type: "button", "aria-pressed": item.code === state.industry, "data-code": item.code },
       node("span", { className: "name", textContent: item.name }), track);
     const show = (x, y) => {
-      const rows = state.entity === "all" ? [[number(total), "Total"]] : [];
-      for (const part of activeParts()) rows.push([number(entry[part]), ENTITY_NAMES[part], `var(--${part})`]);
-      rows.push([whole ? decimal(100 * total / whole) + "%" : "n/a", sector ? "of this industry" : "of all industries"]);
+      const rows = isRate() ? [[decimal(entry.rate), "per 10,000 businesses a year", "var(--rate)"], [number(total), "bankruptcies"],
+        [number(averageBusinesses(item, state.from, state.to) || 0), "businesses"]] : state.entity === "all" ? [[number(total), "Total"]] : [];
+      if (!isRate()) for (const part of activeParts()) rows.push([number(entry[part]), ENTITY_NAMES[part], `var(--${part})`]);
+      if (!isRate()) rows.push([whole ? decimal(100 * total / whole) + "%" : "n/a", sector ? "of this industry" : "of all industries"]);
       rows.push([changeText(entry), "vs previous period"]);
-      showTip(x, y, item.name, rows);
+      showTip(x, y, item.name, rows, flagged(item) ? ["* Not comparable, see the note above"] : []);
     };
     button.onpointermove = event => show(event.clientX, event.clientY);
     button.onpointerleave = button.onblur = hideTip;
@@ -466,7 +524,7 @@ function drawSplit() {
     const share = 100 * amount / total;
     const fits = width * share / 100 > 52;
     const label = `${ENTITY_NAMES[part]}: ${number(amount)}, ${decimal(share)}%`;
-    const button = node("button", { type: "button", className: fits ? "" : "tight", "aria-label": label, style: `flex:${amount} 1 0;background:var(--${part})`, textContent: fits ? `${Math.round(share)}%` : "" });
+    const button = node("button", { type: "button", className: fits ? "" : "tight", "aria-label": label, style: `flex:${amount} 1 0;background:var(--${part})`, textContent: fits ? (share < 100 && share > 99 ? ">99%" : `${Math.round(share)}%`) : "" });
     const show = (x, y) => showTip(x, y, ENTITY_NAMES[part], [[number(amount), "bankruptcies"], [decimal(share) + "%", "of the total"]]);
     button.onpointermove = event => show(event.clientX, event.clientY);
     button.onpointerleave = button.onblur = hideTip;
@@ -475,7 +533,7 @@ function drawSplit() {
       const box = button.getBoundingClientRect();
       show(box.left + box.width / 2, box.top);
     };
-    button.onclick = () => { hideTip(); update({ entity: part }); };
+    button.onclick = () => { hideTip(); update({ entity: part, measure: "count" }); };
     return button;
   }));
   $("splitLegend").replaceChildren(...amounts.map(([part, amount]) => node("span", {},
@@ -500,7 +558,7 @@ function drawCalendar() {
   host.hidden = !ready;
   $("seasonNote").textContent = !enough ? "Fewer than 5 bankruptcies a month on average, so calendar patterns would mostly be noise."
     : !ready ? "Choose a period with at least two full calendar years to see the seasonal pattern."
-    : `Difference from each year's average, over ${complete.length} full years`;
+    : `Difference from each year's average${isRate() ? " number of bankruptcies" : ""}, over ${complete.length} full years`;
   const last = data.months.length - 1;
   const effect = count => {
     const ratios = indices().filter(i => tuesdays(i) === count).map(i => {
@@ -555,7 +613,9 @@ function drawHeat() {
   const item = byCode.get(state.industry);
   const cells = new Map(indices().map(i => [`${yearOf(i)}-${monthOf(i)}`, i]));
   const firstYear = yearOf(state.from), rows = yearOf(state.to) - firstYear + 1;
-  const max = Math.max(0, ...indices().map(i => valueAt(item, i)));
+  const cellValue = i => measured(item, i, i) || 0;
+  const max = Math.max(0, ...indices().map(cellValue));
+  $("heatNote").textContent = "Each row is a year and each square is a month" + (isRate() ? ", shown as a yearly rate per 10,000 businesses" : "");
   const width = host.clientWidth, left = 44, top = 22, row = 24;
   const slot = (width - left) / 12;
   const height = top + rows * row;
@@ -563,14 +623,14 @@ function drawHeat() {
   MONTHS.forEach((name, m) => svg.append(shape("text", { x: left + slot * (m + .5), y: 12, "text-anchor": "middle" }, slot < 30 ? name[0] : name)));
   for (let r = 0; r < rows; r++) svg.append(shape("text", { x: left - 8, y: top + r * row + 16, "text-anchor": "end" }, firstYear + r));
   for (const i of cells.values()) {
-    const value = valueAt(item, i);
+    const value = cellValue(i);
     const level = value === 0 ? 0 : Math.min(6, Math.ceil(6 * value / max));
-    svg.append(shape("rect", { x: left + slot * monthOf(i) + 1, y: top + (yearOf(i) - firstYear) * row + 1, width: slot - 2, height: row - 2, rx: 4, fill: `var(--h${level})` }));
+    svg.append(shape("rect", { x: left + slot * monthOf(i) + 1, y: top + (yearOf(i) - firstYear) * row + 1, width: slot - 2, height: row - 2, rx: 2, fill: `var(--h${level})` }));
   }
-  const outline = shape("rect", { width: slot - 2, height: row - 2, rx: 4, fill: "none", stroke: "var(--ink)", "stroke-width": 2, opacity: 0 });
+  const outline = shape("rect", { width: slot - 2, height: row - 2, rx: 2, fill: "none", stroke: "var(--ink)", "stroke-width": 2, opacity: 0 });
   svg.append(outline);
   host.replaceChildren(svg);
-  $("scale").replaceChildren("0", ...[0, 1, 2, 3, 4, 5, 6].map(level => node("i", { style: `background:var(--h${level})` })), number(max));
+  $("scale").replaceChildren("0", ...[0, 1, 2, 3, 4, 5, 6].map(level => node("i", { style: `background:var(--h${level})` })), display(max));
   let current = state.to;
   const clear = () => { outline.setAttribute("opacity", 0); hideTip(); };
   const show = (i, x, y) => {
@@ -580,7 +640,7 @@ function drawHeat() {
     outline.setAttribute("y", cellY);
     outline.setAttribute("opacity", 1);
     const box = host.getBoundingClientRect();
-    showTip(x ?? box.left + cellX + slot / 2, y ?? box.top + cellY, monthLabel(i), [[number(valueAt(item, i)), "bankruptcies"], [String(tuesdays(i)), "Tuesdays"]],
+    showTip(x ?? box.left + cellX + slot / 2, y ?? box.top + cellY, monthLabel(i), [...(isRate() ? [[decimal(cellValue(i)), "per 10,000 businesses a year"]] : []), [number(valueAt(item, i)), "bankruptcies"], [String(tuesdays(i)), "Tuesdays"]],
       provisional.has(data.months[i]) ? ["Provisional, may be revised"] : []);
   };
   host.onpointermove = event => {
@@ -596,30 +656,49 @@ function drawHeat() {
 
 function drawSummary() {
   const item = byCode.get(state.industry);
-  const list = indices().map(i => [i, valueAt(item, i)]);
-  const total = sum(list.map(([, value]) => value));
+  const list = indices().map(i => [i, measured(item, i, i) || 0]);
+  const count = rangeTotal(item, state.from, state.to);
+  const total = measured(item, state.from, state.to);
   const length = list.length;
   const entity = state.entity === "all" ? "" : `, ${ENTITY_NAMES[state.entity].toLowerCase()}`;
   const period = state.from === state.to ? monthLabel(state.from) : `${monthLabel(state.from)} to ${monthLabel(state.to)}`;
   $("scope").textContent = `${shortName(item)}${entity}, ${period}`;
-  $("total").textContent = number(total);
-  if (state.from >= length) {
-    const before = rangeTotal(item, state.from - length, state.from - 1);
+  $("total").textContent = display(total);
+  $("unit").textContent = isRate() ? "bankruptcies per 10,000 businesses a year" : "bankruptcies";
+  if (crossesBreak(item, Math.max(0, state.from - length), state.to)) $("change").textContent = "Not comparable over time, because CBS revised its business counts";
+  else if (state.from >= length) {
+    const before = measured(item, state.from - length, state.from - 1);
     const label = length === 1 ? "the month before" : `the previous ${length} months`;
-    $("change").textContent = before ? `${total >= before ? "▲ Up" : "▼ Down"} ${Math.abs(100 * (total / before - 1)).toFixed(0)}% compared with ${label} (${number(before)})` : `None in ${label}`;
+    $("change").textContent = before ? `${total >= before ? "▲ Up" : "▼ Down"} ${Math.abs(100 * (total / before - 1)).toFixed(0)}% compared with ${label} (${display(before)})` : `None in ${label}`;
   } else $("change").textContent = "No earlier period of the same length to compare with";
-  $("average").textContent = decimal(total / length);
-  $("averageNote").textContent = `over ${length} month${length === 1 ? "" : "s"}`;
+  const businesses = isRate() ? averageBusinesses(item, state.from, state.to) : null;
+  $("averageLabel").textContent = isRate() ? "Businesses" : "Average per month";
+  $("average").textContent = !isRate() ? decimal(count / length) : businesses === null ? "n/a" : number(businesses);
+  $("averageNote").textContent = isRate() ? `on average, with ${number(count)} bankruptcies` : `over ${length} month${length === 1 ? "" : "s"}`;
+  $("highLabel").textContent = isRate() ? "Highest month, as yearly rate" : "Highest month";
+  $("lowLabel").textContent = isRate() ? "Lowest month, as yearly rate" : "Lowest month";
   const note = value => {
     const hits = list.filter(entry => entry[1] === value);
     return hits.length === 1 ? monthLabel(hits[0][0]) : `${hits.length} months, latest ${monthLabel(hits.at(-1)[0])}`;
   };
   const values = list.map(([, value]) => value);
   const high = Math.max(...values), low = Math.min(...values);
-  $("high").textContent = number(high);
+  $("high").textContent = display(high);
   $("highNote").textContent = note(high);
-  $("low").textContent = number(low);
+  $("low").textContent = display(low);
   $("lowNote").textContent = note(low);
+}
+
+function drawNotice() {
+  const item = byCode.get(state.industry);
+  const split = data.months.indexOf("2023-07");
+  const finance = byCode.get(FINANCE);
+  const related = item.level === "total" || BREAKS[0].codes.includes(item.code) || item.parent === FINANCE;
+  const show = isRate() && split > 0 && state.to >= split && related;
+  $("notice").hidden = !show;
+  if (!show) return;
+  $("noticeTitle").textContent = "Finance rates are not reliable from July 2023";
+  $("noticeText").textContent = `CBS moved most financial holdings out of finance (K), mainly to business services (M). The number of finance businesses fell from ${number(finance.businesses[split - 1])} to ${number(finance.businesses[split])} in one quarter, while finance bankruptcies did not fall with it. The finance rate therefore jumps without a real rise in risk. Rates for business services (M) and real estate (L) are affected too, but much less. Counts and the rate for all industries together can still be used.`;
 }
 
 function table(target, caption, headings, rows) {
@@ -631,15 +710,22 @@ function table(target, caption, headings, rows) {
 }
 
 function drawTables(groups, ranking) {
+  const item = byCode.get(state.industry);
   const parts = activeParts();
   const monthly = state.grain === "month";
   const flag = group => group.label + (group.partial ? ` (${group.members.length} of ${group.size} months)` : "") + (group.provisional ? " (provisional)" : "");
-  table($("trendTable"), `${shortName(byCode.get(state.industry))} over time`,
-    ["Period", ...(parts.length > 1 ? ["Total"] : []), ...parts.map(part => ENTITY_NAMES[part]), ...(monthly ? ["12-month average"] : [])],
-    [...groups].reverse().map(group => [flag(group), ...(parts.length > 1 ? [number(group.value)] : []), ...parts.map(part => number(group[part])),
-      ...(monthly ? [group.average === null ? "n/a" : decimal(group.average)] : [])]));
-  table($("rankTable"), $("rankTitle").textContent, ["Industry", "Bankruptcies", "Share", "Change"],
-    ranking.items.map(entry => [entry.item.name, number(entry.total), ranking.whole ? decimal(100 * entry.total / ranking.whole) + "%" : "n/a", changeText(entry)]));
+  const columns = isRate()
+    ? [["Rate", g => decimal(g.rate)], ["Bankruptcies", g => number(g.companies + g.sole)], ["Businesses", g => number(averageBusinesses(item, g.members[0], g.members.at(-1)) || 0)]]
+    : [...(parts.length > 1 ? [["Total", g => number(g.value)]] : []), ...parts.map(part => [ENTITY_NAMES[part], g => number(g[part])])];
+  if (monthly) columns.push(["12-month average", g => g.average === null ? "n/a" : decimal(g.average)]);
+  table($("trendTable"), `${shortName(item)} over time${isRate() ? ", yearly rate per 10,000 businesses" : ""}`,
+    ["Period", ...columns.map(([name]) => name)], [...groups].reverse().map(group => [flag(group), ...columns.map(([, read]) => read(group))]));
+  const rankColumns = isRate()
+    ? [["Rate", e => decimal(e.rate) + (flagged(e.item) ? " *" : "")], ["Bankruptcies", e => number(e.total)], ["Businesses", e => number(averageBusinesses(e.item, state.from, state.to) || 0)]]
+    : [["Bankruptcies", e => number(e.total)], ["Share", e => ranking.whole ? decimal(100 * e.total / ranking.whole) + "%" : "n/a"]];
+  rankColumns.push(["Change", changeText]);
+  table($("rankTable"), $("rankTitle").textContent, ["Industry", ...rankColumns.map(([name]) => name)],
+    ranking.items.map(entry => [entry.item.name, ...rankColumns.map(([, read]) => read(entry))]));
 }
 
 function syncControls() {
@@ -649,7 +735,11 @@ function syncControls() {
     const key = button.dataset.key;
     button.setAttribute("aria-pressed", state.to === last && (key === "all" ? state.from === 0 : length === +key));
   }
-  for (const id of ["entity", "grain"]) for (const button of $(id).children) button.setAttribute("aria-pressed", button.dataset.key === state[id]);
+  for (const id of ["entity", "grain", "measure"]) for (const button of $(id).children) button.setAttribute("aria-pressed", button.dataset.key === state[id]);
+  for (const button of $("entity").children) {
+    button.disabled = isRate() && button.dataset.key !== "all";
+    button.title = button.disabled ? "CBS counts businesses by different legal forms, so rates exist only for all entity types together" : "";
+  }
   $("from").value = state.from;
   $("to").value = state.to;
   $("industry").value = state.industry;
@@ -660,13 +750,14 @@ function render() {
   syncControls();
   const groups = buckets();
   const ranking = rankItems();
-  $("trendTitle").textContent = `Bankruptcies per ${state.grain}`;
+  $("trendTitle").textContent = isRate() ? `Bankruptcy rate by ${state.grain}` : `Bankruptcies per ${state.grain}`;
   const faded = groups.some(group => group.partial || group.provisional);
-  $("trendNote").textContent = "Drag across the chart to zoom in on a period." + (faded ? " Faded bars are provisional or incomplete." : "");
+  $("trendNote").textContent = (isRate() ? "Per 10,000 businesses, as a yearly rate. " : "") + "Drag across the chart to zoom in on a period." + (faded ? " Faded bars are provisional or incomplete." : "");
   $("trendLegend").replaceChildren(
-    ...activeParts().map(part => node("span", {}, node("i", { className: "swatch", style: `background:var(--${part})` }), ENTITY_NAMES[part])),
+    ...seriesParts().map(part => node("span", {}, node("i", { className: "swatch", style: `background:var(--${part})` }), ENTITY_NAMES[part])),
     ...(groups.filter(group => group.average !== null).length > 1 ? [node("span", {}, node("i", { className: "key", style: "background:var(--average)" }), "12-month average")] : []));
   drawSummary();
+  drawNotice();
   drawTrend(groups);
   drawRank(ranking);
   drawSplit();
@@ -678,13 +769,14 @@ function render() {
 function update(change) {
   const focused = document.activeElement?.dataset?.code;
   Object.assign(state, change);
-  const query = new URLSearchParams({ from: data.months[state.from], to: data.months[state.to], industry: state.industry, entity: state.entity, grain: state.grain });
+  if (isRate()) state.entity = "all";
+  const query = new URLSearchParams({ from: data.months[state.from], to: data.months[state.to], industry: state.industry, entity: state.entity, grain: state.grain, measure: state.measure });
   history.replaceState(null, "", "#" + query);
   render();
   if (focused) (document.querySelector(`[data-code="${focused}"]`) || $("back")).focus({ preventScroll: true });
 }
 
-const defaults = () => ({ from: 0, to: data.months.length - 1, industry: TOTAL, entity: "all", grain: "month" });
+const defaults = () => ({ from: 0, to: data.months.length - 1, industry: TOTAL, entity: "all", grain: "month", measure: "count" });
 
 function readHash() {
   const query = new URLSearchParams(location.hash.slice(1));
@@ -694,6 +786,7 @@ function readHash() {
   if (byCode.has(query.get("industry"))) result.industry = query.get("industry");
   if (ENTITIES.some(([key]) => key === query.get("entity"))) result.entity = query.get("entity");
   if (GRAINS.some(([key]) => key === query.get("grain"))) result.grain = query.get("grain");
+  if (data.has_rates && query.get("measure") === "rate") Object.assign(result, { measure: "rate", entity: "all" });
   return result;
 }
 
@@ -705,6 +798,8 @@ function buildControls() {
   const last = data.months.length - 1;
   segments("presets", PRESETS, key => update({ from: key === "all" ? 0 : Math.max(0, last - key + 1), to: last }));
   segments("entity", ENTITIES, key => update({ entity: key }));
+  segments("measure", MEASURES, key => update({ measure: key }));
+  $("measure").hidden = !data.has_rates;
   segments("grain", GRAINS, key => update({ grain: key }));
   for (const id of ["from", "to"]) {
     const years = new Map();
@@ -746,7 +841,7 @@ async function start() {
   byCode = new Map(data.industries.map(item => [item.code, item]));
   provisional = new Set(data.provisional);
   state = readHash();
-  $("source").textContent = `Source: Statistics Netherlands (CBS), table 82244NED, ${monthLabel(0)} to ${monthLabel(data.months.length - 1)}`;
+  $("source").textContent = `Source: Statistics Netherlands (CBS), tables 82244NED and 81589NED, ${monthLabel(0)} to ${monthLabel(data.months.length - 1)}`;
   $("filters").hidden = $("main").hidden = false;
   buildControls();
   let width = 0;

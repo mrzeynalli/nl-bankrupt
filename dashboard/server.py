@@ -36,6 +36,16 @@ QUERY = """
     ORDER BY sort_order, month
 """
 
+BUSINESS_QUERY = """
+    SELECT
+        industry_code,
+        strftime(quarter_start, '%Y-%m') AS quarter,
+        businesses
+    FROM analytics.quarterly_business_counts
+    WHERE industry_code = ?
+       OR regexp_matches(industry_name, '^([A-Z]|[0-9]{2}) ')
+"""
+
 cache = {"version": None, "body": None}
 cache_lock = Lock()
 
@@ -51,7 +61,12 @@ def database_version():
 
 def run_query(path):
     with duckdb.connect(str(path), read_only=True) as connection:
-        return connection.execute(QUERY, [COMPANIES, SOLE_PROPRIETORS, TOTAL_INDUSTRY]).fetchall()
+        rows = connection.execute(QUERY, [COMPANIES, SOLE_PROPRIETORS, TOTAL_INDUSTRY]).fetchall()
+        try:
+            business_rows = connection.execute(BUSINESS_QUERY, [TOTAL_INDUSTRY]).fetchall()
+        except duckdb.CatalogException:
+            business_rows = []
+        return rows, business_rows
 
 
 def read_rows():
@@ -66,7 +81,12 @@ def read_rows():
             return run_query(Path(folder) / DB_PATH.name)
 
 
-def build_payload(rows):
+def quarter_of(month):
+    year, number = month.split("-")
+    return f"{year}-{(int(number) - 1) // 3 * 3 + 1:02d}"
+
+
+def build_payload(rows, business_rows):
     names = json.loads(NAMES_PATH.read_text(encoding="utf-8"))
     statuses = {}
     industries = {}
@@ -91,7 +111,11 @@ def build_payload(rows):
     months = sorted(statuses)
     if not months or any(len(item["companies"]) != len(months) for item in industries.values()):
         raise ValueError("Some industries are missing months. Run dbt build and check the tests.")
+    businesses = {(code, quarter): count for code, quarter, count in business_rows}
+    for code, item in industries.items():
+        item["businesses"] = [businesses.get((code, quarter_of(month))) for month in months]
     return {
+        "has_rates": bool(business_rows),
         "months": months,
         "provisional": [month for month in months if statuses[month] != "Definitief"],
         "industries": list(industries.values()),
@@ -102,7 +126,7 @@ def load_body():
     with cache_lock:
         version = database_version()
         if cache["body"] is None or cache["version"] != version:
-            payload = build_payload(read_rows())
+            payload = build_payload(*read_rows())
             cache["body"] = json.dumps(payload, separators=(",", ":")).encode()
             cache["version"] = version
         return cache["body"]

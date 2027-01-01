@@ -1,0 +1,25 @@
+[Unit]
+Description=Dutch bankruptcies dashboard
+After=network.target
+
+[Service]
+DynamicUser=true
+WorkingDirectory=/srv/nl-bankrupt
+ExecStart=/srv/nl-bankrupt/.venv/bin/python -B dashboard/server.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+BindReadOnlyPaths=/root/nl-bankrupt/dashboard:/srv/nl-bankrupt/dashboard
+BindReadOnlyPaths=/root/nl-bankrupt/data:/srv/nl-bankrupt/data
+BindReadOnlyPaths=/root/nl-bankrupt/.venv:/srv/nl-bankrupt/.venv
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

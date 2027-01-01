@@ -1,0 +1,50 @@
+models:
+  - name: dim_industries
+    description: One row per industry, with its level, main sector and English name
+    columns:
+      - name: industry_code
+        data_tests:
+          - unique
+          - not_null
+      - name: industry_level
+        description: total, sector (A to T), branch (two digits), sub_branch (three digits or more) or unknown
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['total', 'sector', 'branch', 'sub_branch', 'unknown']
+
+  - name: dashboard_monthly_bankruptcies
+    description: One row per month and industry for the dashboard, for the total, the main sectors and the two-digit branches
+    columns:
+      - name: industry_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_industries')
+                field: industry_code
+      - name: company_bankruptcies
+        data_tests:
+          - not_null
+      - name: sole_proprietor_bankruptcies
+        data_tests:
+          - not_null
+      - name: businesses
+        description: Number of businesses on the first day of the quarter
+      - name: size_1
+        description: Businesses with 1 working person. CBS does not publish bankruptcies by size, so the size columns describe all businesses
+      - name: size_2_to_9
+        description: Businesses with 2 to 9 working persons
+      - name: size_10_to_49
+        description: Businesses with 10 to 49 working persons
+      - name: size_50_or_more
+        description: Businesses with 50 or more working persons
+      - name: yearly_rate_per_10000
+        description: Bankruptcies per 10,000 businesses, as a yearly rate
+      - name: tuesdays
+        description: Number of Tuesdays in the month
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [4, 5]
+                quote: false

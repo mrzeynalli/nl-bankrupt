@@ -1,0 +1,12 @@
+seeds:
+  - name: industry_names_en
+    description: English industry names from CBS table 82244ENG
+    config:
+      column_types:
+        industry_code: varchar
+        industry_name_en: varchar
+    columns:
+      - name: industry_code
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,107 @@
+industry_code,industry_name_en
+T001081,All industries
+301000,"A Agriculture, forestry and fishing"
+301100,01 Agriculture
+304300,02 Forestry and logging
+305000,03 Fishing and aquaculture
+305700,B Mining and quarrying
+305800,06 Extraction of crude petroleum and gas
+306300,08 Mining and quarrying (no oil and gas)
+307000,09 Mining support activities
+307500,C Manufacturing
+307600,10 Manufacture of food products
+311300,11 Manufacture of beverages
+312200,12 Manufacture of tobacco products
+312500,13 Manufacture of textiles
+314000,14 Manufacture of wearing apparel
+315200,15 Manufacture of leather and footwear
+315800,16 Manufacture of wood products
+317100,17 Manufacture of paper
+318600,18 Printing and reproduction
+320000,19 Manufacture of coke and petroleum
+320700,20 Manufacture of chemicals
+323200,21 Manufacture of pharmaceuticals
+323700,"22 Manufacture rubber, plastic products"
+324600,23 Manufacture of building materials
+328100,24 Manufacture of basic metals
+330300,25 Manufacture of metal products
+332900,26 Manufacture of electronic products
+334800,27 Manufacture of electric equipment
+336500,28 Manufacture of machinery n.e.c.
+339200,29 Manufacture of cars and trailers
+340200,30 Manufacture of other transport
+341600,31 Manufacture of furniture
+342400,32 Manufacture of other products
+344400,33 Repair and installation of machinery
+346600,D Electricity and gas supply
+346700,35 Electricity and gas supply
+348000,E Water supply and waste management
+348100,36 Water collection and distribution
+348400,37 Sewerage
+348700,38 Waste collection and treatment
+349700,"39 Remediation, other waste management"
+350000,F Construction
+350100,"41 Construction buildings, development"
+350600,42 Civil engineering
+351900,43 Specialised construction activities
+354200,G Wholesale and retail trade
+354300,45 Sale and repair of motor vehicles
+356900,46 Wholesale trade (no motor vehicles)
+371600,47 Retail trade (not in motor vehicles)
+383100,H Transportation and storage
+383200,49 Land transport
+384900,50 Water transport
+386300,51 Air transport
+386800,"52 Warehousing, services for transport"
+388400,53 Postal and courier activities
+389100,I Accommodation and food serving
+389200,55 Accommodation
+390500,56 Food and beverage service activities
+391600,J Information and communication
+391700,58 Publishing
+392600,"59 Film, TV and music production etc"
+393600,60 Programming and broadcasting
+394100,61 Telecommunications
+395000,62 Support activities in the field of IT
+395600,63 Information service activities
+396300,K Financial institutions
+396400,"64 Financial institutions, no insurance"
+398700,65 Insurance and pension funding
+400200,66 Other financial services
+402000,"L Renting, buying, selling real estate"
+402100,"68 Renting, buying, selling real estate"
+403300,M Other specialised business services
+403400,"69 Legal services, administration etc."
+404900,70 Holding companies (not financial)
+405900,"71 Architects, technical services etc."
+406800,72 Research and development
+408100,73 Advertising and market research
+408700,74 Other specialised business services
+409900,75 Veterinary activities
+410200,N Renting and other business support
+410300,77 Renting and leasing of tangible goods
+412700,78 Employment activities
+413700,"79 Travel agencies, tour operators etc"
+414300,80 Security and investigation
+415000,"81 Cleaning activities, gardening etc."
+415900,82 Other business services
+417400,O Public administration and services
+417500,84 Public administration and services
+419000,P Education
+419100,85 Education
+422400,Q Health and social work activities
+422500,86 Human health activities
+425300,87 Residential care and guidance
+426600,88 Social work without accommodation
+428100,"R Culture, sports and recreation"
+428200,90 Arts
+429300,"91 Libraries, museums, zoos etc"
+430600,92 Lotteries and betting
+431100,93 Sports and recreation
+435500,S Other service activities
+435600,94 Membership organisations
+437500,95 Repair computers and consumergoods
+438600,96 Other personal services
+440000,T Activities of households
+440100,97 Households with domestic personnel
+440400,98 Households producing for own use

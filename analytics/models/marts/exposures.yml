@@ -1,0 +1,10 @@
+exposures:
+  - name: bankruptcy_dashboard
+    label: Bankruptcies in the Netherlands
+    type: dashboard
+    url: http://localhost:8050
+    description: Interactive dashboard with trends, rates and calendar effects per industry
+    depends_on:
+      - ref('dashboard_monthly_bankruptcies')
+    owner:
+      name: mrzeynalli
